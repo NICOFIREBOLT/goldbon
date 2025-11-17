@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Figurinhas Anime</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="theme-container">
+        
+        <header class="main-header">
+            <h1>PAINEL DE DADOS TSUBASA</h1>
+        </header>
+
+        <div class="paste-section">
+            <h2>1. Cole seus Dados aqui</h2>
+            <textarea id="paste-box" placeholder="Cole qualquer texto aqui (ex: tabelas de preços GEAP, CNEM...)" rows="8"></textarea>
+            
+            <div class="sticker-type-selection">
+                <input type="radio" id="type-data" name="sticker-type" value="data" checked>
+                <label for="type-data">Figurinha de Dados (Geral)</label>
+                
+                <input type="radio" id="type-geap" name="sticker-type" value="geap">
+                <label for="type-geap">Dados GEAP</label>
+                
+                <input type="radio" id="type-cnem" name="sticker-type" value="cnem">
+                <label for="type-cnem">Dados CNEM</label>
+            </div>
+            
+            <button id="create-sticker-btn">Criar Figurinha ⚽</button>
+        </div>
+
+        <div class="sticker-bay">
+            <h2>2. Suas Figurinhas (Clique para Ativar)</h2>
+            <div id="sticker-container">
+                </div>
+        </div>
+
+        <div class="calc-section">
+            <h2>3. Gerenciador de Preços (GEAP/CNEM)</h2>
+            <p>Define a coluna chave de busca e a coluna destino para carimbar o preço.</p>
+            
+            <div class="calc-controls">
+                <div>
+                    <label for="col-key">Coluna Chave (Busca):</label>
+                    <input type="number" id="col-key" value="1" min="1">
+                </div>
+                <div>
+                    <label for="col-price">Coluna Preço (Onde buscar o valor):</label>
+                    <input type="number" id="col-price" value="2" min="1">
+                </div>
+                <div>
+                    <label for="col-dest">Coluna Destino (Onde carimbar):</label>
+                    <input type="number" id="col-dest" value="3" min="1">
+                </div>
+            </div>
+            <button id="find-and-stamp-btn">🔍 Buscar e Carimbar Preço 💰</button>
+        </div>
+        
+        <div class="table-section">
+            <h2>4. Tabela de Trabalho</h2>
+            <p>Os dados da figurinha "dourada" aparecem aqui. Clique nas células para editar.</p>
+            <table id="data-table">
+                <thead>
+                    </thead>
+                <tbody id="table-body">
+                    </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
